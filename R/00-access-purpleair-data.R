@@ -214,10 +214,10 @@ aqiFromPM25 <- function(pm) {
   # Unhealthy for Sensitive Groups   101 – 150  |  35.5 – 55.4
   # Unhealthy                        151 – 200  |  55.5 – 125.4
   # Very Unhealthy                   201 – 300  |  125.5 – 225.4
-  # Hazardous                        301 – 500  |  225.5 – 500.4
+  # Hazardous                        301 – 500  |  225.5 – 325.4
 
   if (pm > 225.5) {
-    return(calcAQI(pm, 500, 301, 500.4, 225.5))  # Hazardous
+    return(calcAQI(pm, 500, 301, 325.4, 225.5))  # Hazardous
   } else if (pm > 125.5) {
     return(calcAQI(pm, 300, 201, 225.4, 125.5))  # Very Unhealthy
   } else if (pm > 55.5) {
