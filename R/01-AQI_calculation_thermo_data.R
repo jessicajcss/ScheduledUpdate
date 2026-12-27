@@ -57,10 +57,10 @@ aqiFromPM25 <- function(pm) {
   # Unhealthy for Sensitive Groups   101 – 150  |  35.5 – 55.4
   # Unhealthy                        151 – 200  |  55.5 – 125.4
   # Very Unhealthy                   201 – 300  |  125.5 – 225.4
-  # Hazardous                        301 – 500  |  225.5 – 500.4
+  # Hazardous                        301 – 500  |  225.5 – 325.4
 
   if (pm > 225.5) {
-    return(calcAQI(pm, 500, 301, 500.4, 225.5))  # Hazardous
+    return(calcAQI(pm, 500, 301, 325.4, 225.5))  # Hazardous
   } else if (pm > 125.5) {
     return(calcAQI(pm, 300, 201, 225.4, 125.5))  # Very Unhealthy
   } else if (pm > 55.5) {
@@ -90,7 +90,7 @@ aqiFromPM10 <- function(pm) {
   # Hazardous                        301 – 500  |  425+
 
   if (pm > 425) {
-    return(calcAQI(pm, 500, 301, 850, 425))  # Hazardous
+    return(calcAQI(pm, 500, 301, 604, 425))  # Hazardous
   } else if (pm > 355) {
     return(calcAQI(pm, 300, 201, 424, 355))  # Very Unhealthy
   } else if (pm > 255) {
@@ -119,7 +119,7 @@ aqiFromSO2 <- function(gas) {
   # Hazardous                        301 – 500  |  605+
 
   if (gas > 605) {
-    return(calcAQI(gas, 500, 301, 1210, 605))  # Hazardous
+    return(calcAQI(gas, 500, 301, 1004, 605))  # Hazardous
   } else if (gas > 305) {
     return(calcAQI(gas, 300, 201, 604, 305))  # Very Unhealthy
   } else if (gas > 186) {
@@ -149,7 +149,7 @@ aqiFromNO2 <- function(gas) {
   # Hazardous                        301 – 500  |  1250+
 
   if (gas > 1250) {
-    return(calcAQI(gas, 500, 301, 2498, 1250))  # Hazardous
+    return(calcAQI(gas, 500, 301, 2049, 1250))  # Hazardous
   } else if (gas > 650) {
     return(calcAQI(gas, 300, 201, 1249, 650))  # Very Unhealthy
   } else if (gas > 361) {
@@ -180,7 +180,7 @@ aqiFromCO <- function(gas) {
   # Hazardous                        301 – 500  |  30.5+
 
   if (gas > 30.5) {
-    return(calcAQI(gas, 500, 301, 61, 30.5))  # Hazardous
+    return(calcAQI(gas, 500, 301, 50.4, 30.5))  # Hazardous
   } else if (gas > 15.5) {
     return(calcAQI(gas, 300, 201, 30.4, 15.5))  # Very Unhealthy
   } else if (gas > 12.5) {
